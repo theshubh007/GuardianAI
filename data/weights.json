@@ -1,0 +1,5 @@
+{
+  "allergy_missing": 0.90,
+  "pending_labs": 0.70,
+  "code_status_outdated": 0.55
+}

@@ -1,0 +1,27 @@
+{
+  "startUrls": [
+    {
+      "url": "https://hospital.org/policies/pre-op-checklist"
+    },
+    {
+      "url": "https://hospital.org/policies/allergy-verification"
+    },
+    {
+      "url": "https://hospital.org/policies/code-status-documentation"
+    },
+    {
+      "url": "https://hospital.org/policies/lab-critical-values"
+    }
+  ],
+  "maxCrawlDepth": 0,
+  "maxCrawlPages": 10,
+  "maxRequestRetries": 3,
+  "maxRequestsPerCrawl": 20,
+  "proxyConfiguration": {
+    "useApifyProxy": true,
+    "apifyProxyGroups": ["RESIDENTIAL"]
+  },
+  "waitUntil": ["networkidle2"],
+  "navigationTimeoutSecs": 60,
+  "pageFunction": "async function pageFunction(context) {\n  const { request, log, jQuery: $ } = context;\n  \n  // Extract page title\n  const title = $('h1').first().text().trim() || $('title').text().trim();\n  \n  // Extract main content (adjust selectors based on actual site structure)\n  const contentSelectors = [\n    'article',\n    '.policy-content',\n    '.main-content',\n    'main',\n    '#content'\n  ];\n  \n  let text = '';\n  for (const selector of contentSelectors) {\n    const content = $(selector).text();\n    if (content && content.length > 100) {\n      text = content.trim();\n      break;\n    }\n  }\n  \n  // Fallback: get all paragraph text\n  if (!text) {\n    text = $('p').map((i, el) => $(el).text()).get().join('\\n').trim();\n  }\n  \n  // Clean up whitespace\n  text = text.replace(/\\s+/g, ' ').trim();\n  \n  log.info(`Scraped: ${title} (${text.length} chars)`);\n  \n  return {\n    url: request.url,\n    title: title,\n    text: text,\n    ts: new Date().toISOString()\n  };\n}"
+}

@@ -1,0 +1,23 @@
+[
+  {
+    "patientId": "bed-12",
+    "alertId": "alert-bed-12-1760740853754",
+    "useful": true,
+    "ack_ms": 16690,
+    "ts": "2025-10-17T22:40:53.762Z"
+  },
+  {
+    "patientId": "bed-10",
+    "alertId": "alert-bed-10-1760741293150",
+    "useful": true,
+    "ack_ms": 11989,
+    "ts": "2025-10-17T22:48:13.154Z"
+  },
+  {
+    "patientId": "bed-10",
+    "alertId": "alert-bed-10-1760741514725",
+    "useful": true,
+    "ack_ms": 15066,
+    "ts": "2025-10-17T22:51:54.731Z"
+  }
+]
